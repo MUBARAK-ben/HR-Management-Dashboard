@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PeoplePulse HR | Employee Profiles, Leave &amp; Performance</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">PP</span>
+        <div>
+          <strong>PeoplePulse HR</strong>
+          <small>Staff &bull; Leave &bull; Reviews</small>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="HR modules">
+        <button type="button" class="nav-btn active" data-view="employees">
+          <span>Employees</span>
+          <span id="navEmpCount" class="nav-pill">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="leave">
+          <span>Leave Requests</span>
+          <span id="navLeaveCount" class="nav-pill">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="performance">
+          <span>Performance</span>
+          <span id="navPerfCount" class="nav-pill">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="resetHrDemoBtn" class="btn btn-ghost-light btn-sm btn-block">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Employee Directory</h1>
+          <p id="viewSubtitle" class="muted-text">Manage staff profiles, departments, reporting lines, and availability.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="openRequestLeaveBtn" class="btn btn-outline">+ Request Leave</button>
+          <button type="button" id="openAddEmployeeBtn" class="btn btn-primary">+ Add Employee</button>
+        </div>
+      </header>
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid" aria-label="HR summary metrics">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Headcount</span>
+          <strong id="kpiHeadcount" class="kpi-value">0</strong>
+          <span id="kpiActiveCount" class="kpi-trend positive">0 active staff</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Pending Leave</span>
+          <strong id="kpiPendingLeave" class="kpi-value warn-text">0</strong>
+          <span id="kpiOnLeaveCount" class="kpi-trend">0 currently on leave</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Avg. Rating</span>
+          <strong id="kpiAvgRating" class="kpi-value">0.0 / 5</strong>
+          <span class="kpi-trend">Across logged reviews</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Completed Reviews</span>
+          <strong id="kpiReviewsCount" class="kpi-value">0</strong>
+          <span class="kpi-trend">Evaluations on file</span>
+        </div>
+      </section>
+
+      <!-- VIEW 1: EMPLOYEES -->
+      <section id="view-employees" class="view-panel">
+        <div class="toolbar">
+          <div class="filter-group">
+            <select id="empDeptFilter" class="select-control">
+              <option value="all">All Departments</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Operations">Operations</option>
+              <option value="Academic & Training">Academic &amp; Training</option>
+              <option value="Support">Support</option>
+            </select>
+
+            <select id="empStatusFilter" class="select-control">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="On Leave">On Leave</option>
+            </select>
+          </div>
+
+          <input type="search" id="empSearchInput" class="search-input" placeholder="Search name, ID, role, or email..." />
+        </div>
+
+        <div class="card-surface">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Emp ID</th>
+                  <th>Employee</th>
+                  <th>Role &amp; Dept</th>
+                  <th>Manager</th>
+                  <th>Status</th>
+                  <th>Profile</th>
+                </tr>
+              </thead>
+              <tbody id="employeesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: LEAVE REQUESTS -->
+      <section id="view-leave" class="view-panel hidden">
+        <div class="toolbar">
+          <div class="filter-group">
+            <select id="leaveStatusFilter" class="select-control">
+              <option value="all">All Leave Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Declined">Declined</option>
+            </select>
+
+            <select id="leaveTypeFilter" class="select-control">
+              <option value="all">All Leave Types</option>
+              <option value="Annual">Annual</option>
+              <option value="Sick">Sick</option>
+              <option value="Study / Exam">Study / Exam</option>
+              <option value="Emergency">Emergency</option>
+            </select>
+          </div>
+
+          <button type="button" id="quickRequestLeaveBtn" class="btn btn-accent btn-sm">+ Submit Leave Request</button>
+        </div>
+
+        <div class="card-surface">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Leave ID</th>
+                  <th>Employee</th>
+                  <th>Type</th>
+                  <th>Dates &amp; Days</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody id="leaveTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PERFORMANCE -->
+      <section id="view-performance" class="view-panel hidden">
+        <div class="toolbar">
+          <input type="search" id="perfSearchInput" class="search-input" placeholder="Search review by employee, cycle, or notes..." />
+          <button type="button" id="openNewReviewBtn" class="btn btn-accent btn-sm">+ Log Performance Review</button>
+        </div>
+
+        <div id="performanceList" class="reviews-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="hrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="hrModalTitle">Modal</h3>
+        <button type="button" id="closeHrModalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="hrModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
